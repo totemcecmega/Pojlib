@@ -225,18 +225,21 @@ public class API {
         return MinecraftAccount.removeAccount(activity, uuid);
     }
 
-    /**
-     * Start the login process
-     *
+   /**
+     * Start the offline login process
      * @param activity Android activity object
      */
-    public static void login(Activity activity, @Nullable String accountUUID)
-    {
-        if(accountUUID == null) {
-            currentAcc = null;
-            LoginHelper.login(activity);
-            return;
+    public static void login(Activity activity, @Nullable String accountUUID) {
+        pojlib.account.MinecraftAccount acc = LoginHelper.createOfflineAccount(activity, LoginHelper.OFFLINE_USERNAME);
+        if (accountUUID != null && !accountUUID.isEmpty()) {
+            acc.uuid = accountUUID;
         }
+        API.profileImage = null;
+        API.profileName = acc.username;
+        API.profileUUID = acc.uuid;
+        API.isDemoMode = false;
+        currentAcc = acc;
+    }
 
         MinecraftAccount acc = MinecraftAccount.load(activity.getFilesDir() + "/accounts", accountUUID);
         if(acc != null && (acc.expiresOn >= System.currentTimeMillis() || !hasConnection(activity) || acc.isDemoMode)) {
