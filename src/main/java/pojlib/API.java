@@ -225,12 +225,12 @@ public class API {
         return MinecraftAccount.removeAccount(activity, uuid);
     }
 
-   /**
+  /**
      * Start the offline login process
      * @param activity Android activity object
      */
     public static void login(Activity activity, @Nullable String accountUUID) {
-        pojlib.account.MinecraftAccount acc = LoginHelper.createOfflineAccount(activity, LoginHelper.OFFLINE_USERNAME);
+        MinecraftAccount acc = LoginHelper.createOfflineAccount(activity, LoginHelper.OFFLINE_USERNAME);
         if (accountUUID != null && !accountUUID.isEmpty()) {
             acc.uuid = accountUUID;
         }
