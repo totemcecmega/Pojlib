@@ -239,7 +239,6 @@ public class API {
         API.profileUUID = acc.uuid;
         API.isDemoMode = false;
         currentAcc = acc;
-        LoginHelper.login(activity);
     }
 
     /**
