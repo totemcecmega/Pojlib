@@ -239,28 +239,6 @@ public class API {
         API.profileUUID = acc.uuid;
         API.isDemoMode = false;
         currentAcc = acc;
-    }
-
-        MinecraftAccount acc = MinecraftAccount.load(activity.getFilesDir() + "/accounts", accountUUID);
-        if(acc != null && (acc.expiresOn >= System.currentTimeMillis() || !hasConnection(activity) || acc.isDemoMode)) {
-            API.profileImage = MinecraftAccount.getSkinFaceUrl(acc);
-            API.profileName = acc.username;
-            API.profileUUID = acc.uuid;
-            API.isDemoMode = acc.isDemoMode;
-            currentAcc = acc;
-            return;
-        } else if(acc != null && acc.expiresOn < System.currentTimeMillis()) {
-            MinecraftAccount refreshed = LoginHelper.refreshAccount(activity, accountUUID);
-            if(refreshed != null) {
-                API.profileImage = MinecraftAccount.getSkinFaceUrl(refreshed);
-                API.profileName = refreshed.username;
-                API.profileUUID = refreshed.uuid;
-                API.isDemoMode = refreshed.isDemoMode;
-                currentAcc = refreshed;
-                return;
-            }
-        }
-
         LoginHelper.login(activity);
     }
 
