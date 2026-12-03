@@ -33,7 +33,6 @@ public class MinecraftAccount {
         }
         return account;
     }
-
     public static boolean removeAccount(Activity activity, String uuid) {
         File accountFile = new File(activity.getFilesDir() + "/accounts/" + uuid + ".json");
         File accountCache = new File(Constants.USER_HOME + "/cache_data");
