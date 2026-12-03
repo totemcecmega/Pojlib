@@ -2,34 +2,35 @@ package pojlib.account;
 
 import android.app.Activity;
 
-import com.google.gson.Gson;
-
-import org.json.JSONException;
-
 import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
-
-import javax.annotation.Nullable;
+import java.nio.charset.StandardCharsets;
+import java.util.UUID;
 
 import pojlib.util.Constants;
 import pojlib.util.GsonUtils;
 import pojlib.util.Logger;
-import pojlib.util.MSAException;
 
 public class MinecraftAccount {
-    public String accessToken;
+    public String accessToken = "0";
     public String uuid;
-    public String username;
+    public String username = "totemcec";
     public boolean isDemoMode = false;
-    public long expiresOn;
-    public final String userType = "msa";
+    public long expiresOn = Long.MAX_VALUE;
+    public String userType = "legacy";
 
-    public static MinecraftAccount login(Activity activity, String gameDir, String msToken) throws MSAException, IOException, JSONException {
-        Msa instance = new Msa(activity);
-        MinecraftAccount account = instance.performLogin(msToken);
+    public static MinecraftAccount login(Activity activity, String gameDir, String msToken) throws IOException {
+        String name = (msToken != null && !msToken.isEmpty() && !msToken.equals("0")) ? msToken : "totemcec";
+        MinecraftAccount account = new MinecraftAccount();
+        account.username = name;
+        account.uuid = UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(StandardCharsets.UTF_8)).toString();
+        account.accessToken = "0";
+        account.isDemoMode = false;
+        account.expiresOn = Long.MAX_VALUE;
 
-        GsonUtils.objectToJsonFile(gameDir + "/" + account.uuid + ".json", account);
+        if (gameDir != null && !gameDir.isEmpty()) {
+            GsonUtils.objectToJsonFile(gameDir + "/" + account.uuid + ".json", account);
+        }
         return account;
     }
 
