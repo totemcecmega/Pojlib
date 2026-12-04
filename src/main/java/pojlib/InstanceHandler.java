@@ -116,7 +116,7 @@ public class InstanceHandler {
 
     //creates a new instance of a minecraft version, install game + mod loader, stores non login related launch info to json
     public static MinecraftInstances.Instance create(Activity activity, MinecraftInstances instances, String instanceName, String gameDir, boolean useDefaultMods, String minecraftVersion, String modLoader, String imageURL, Consumer<MinecraftInstances.Instance> postInstall) {
-        File instancesFile = new File(gameDir + "/instances.json");
+        File instancesFile = new File(Constants.USER_HOME + "/instances.json");
         if (instancesFile.exists()) {
             for (MinecraftInstances.Instance instance : instances.instances) {
                 if (instance.instanceName.equals(instanceName)) {
@@ -162,7 +162,9 @@ public class InstanceHandler {
 
         VersionInfo minecraftVersionInfo = MinecraftMeta.getVersionInfo(minecraftVersion);
         instance.versionType = minecraftVersionInfo.type;
-        instance.mainClass = modLoaderVersionInfo.mainClass;
+        instance.mainClass = (modLoaderVersionInfo != null && modLoaderVersionInfo.mainClass != null)
+        ? modLoaderVersionInfo.mainClass
+        : minecraftVersionInfo.mainClass;
 
         // Install minecraft
         VersionInfo finalModLoaderVersionInfo = modLoaderVersionInfo;
@@ -198,7 +200,7 @@ public class InstanceHandler {
 
             // Write instance to json file
             instance.updateMods(instances);
-            GsonUtils.objectToJsonFile(gameDir + "/instances.json", instances);
+            GsonUtils.objectToJsonFile(Constants.USER_HOME + "/instances.json", instances);
 
             if(postInstall != null)
                 postInstall.accept(instance);
